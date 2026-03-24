@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <title>Juegos de FIRESOS</title>
+        <link rel="icon" type="image/x-icon" href="Lfuego.jpg" />
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+        <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css" />
+        <link href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic" rel="stylesheet" type="text/css" />
+        <link href="css/styles.css" rel="stylesheet" />
+        <link rel="stylesheet" href="styles.css" /> 
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.0/dist/js/bootstrap.bundle.min.js"></script>
+    </head>
+    <body id="page-top">
+        <nav class="navbar navbar-expand-lg bg-secondary text-uppercase fixed-top" id="mainNav">
+            <div class="container">
+                <a class="navbar-brand" href="#page-top">
+                    <img src="fire.jpg" alt="Logo" style="width: 50px; height: auto; margin-right: 15px;">FIRESOS</a>
+            
+                <button class="navbar-toggler text-uppercase font-weight-bold bg-primary text-white rounded" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                    Menú
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item mx-0 mx-lg-1 active">
+                            <a class="nav-link py-3 px-0 px-lg-3 rounded"  href="index.html#portfolio">Incendios</a>
+                        </li>
+                        <li class="nav-item mx-0 mx-lg-1">
+                            <a class="nav-link py-3 px-0 px-lg-3 rounded"  href="index.html#about">Manejo</a>
+                        </li>
+                        <li class="nav-item mx-0 mx-lg-1">
+                            <a class="nav-link py-3 px-0 px-lg-3 rounded" href="juegos.html">Juegos</a>
+                        </li>
+                    </ul>
+                    
+                </div>
+            </div>
+        </nav>
+
+    <nav class="navbar navbar-expand-lg bg-secondary text-uppercase fixed-top" id="mainNav">
+        </nav>
+    <section style="padding-top: 150px;">
+       <div style="text-align: center;">
+           <h2 class="titulo-rompecabezas">Rompecabezas</h2>
+       </div>
+          <p class="texto-blanco-negrita">Arrastra las piezas para completar la imagen.</p>
+   </section>
+
+        <div id="puzzle-container"
+            style="width: 400px; height: 400px; 
+                    margin: 0 auto; 
+                    display: grid; 
+                    grid-template-columns: repeat(4, 1fr); 
+                    grid-template-rows: repeat(4, 1fr);
+                    border: 2px solid #fff;">
+        </div> 
+        <div id="mensaje" style="font-size: 20px; color: green; margin-top: 20px; display: none;">
+            🎉¡Lo lograste!¡Alerta apagada! Aprender a prevenir salva vidas.
+        </div>
+        <script>
+            // JS del Rompecabezas (Funciona, lo dejamos aquí)
+            const container = document.getElementById("puzzle-container");
+            // ... resto del código del Rompecabezas
+            const mensaje = document.getElementById("mensaje");
+            const columnas = 4;
+            const filas = 4;
+            const anchoTotal = 400; 
+            const altoTotal = 400;  
+            const anchoPieza = anchoTotal / columnas;
+            const altoPieza = altoTotal / filas;
+            const totalPiezas = columnas * filas;
+            const tiles = [];
+            for (let i = 0; i < totalPiezas; i++) {
+              const tile = document.createElement("div");
+              tile.classList.add("tile");
+              tile.setAttribute("draggable", true);
+              tile.dataset.index = i;
+              tile.style.width = `${anchoPieza}px`;
+              tile.style.height = `${altoPieza}px`;
+              tile.style.backgroundImage = "url('bombero.jpg')"; 
+              tile.style.backgroundSize = `${anchoTotal}px ${altoTotal}px`;
+              tile.style.backgroundPosition = `-${(i % columnas) * anchoPieza}px -${Math.floor(i / columnas) * altoPieza}px`;
+              tile.style.border = "1px solid #999";
+              tile.style.boxSizing = "border-box";
+              tile.style.cursor = "grab";
+              tiles.push(tile);
+            }
+            tiles.sort(() => Math.random() - 0.5);
+            tiles.forEach(tile => container.appendChild(tile));
+            let draggedTile = null;
+            container.addEventListener("dragstart", e => {
+              if (e.target.classList.contains("tile")) { draggedTile = e.target; }
+            });
+            container.addEventListener("dragover", e => { e.preventDefault(); });
+            container.addEventListener("drop", e => {
+              const targetTile = e.target;
+              if (!draggedTile || !targetTile.classList.contains("tile") || draggedTile === targetTile) return;
+              const draggedClone = draggedTile.cloneNode(true);
+              const targetClone = targetTile.cloneNode(true);
+              container.replaceChild(draggedClone, targetTile);
+              container.replaceChild(targetClone, draggedTile);
+              reconnectEvents();
+              verificarPuzzle();
+            });
+            function reconnectEvents() {
+              const pieces = container.querySelectorAll(".tile");
+              pieces.forEach(tile => {
+                tile.addEventListener("dragstart", e => { draggedTile = e.target; });
+              });
+            }
+            reconnectEvents();
+            function verificarPuzzle() {
+              const piezas = container.querySelectorAll(".tile");
+              for (let i = 0; i < piezas.length; i++) {
+                if (parseInt(piezas[i].dataset.index) !== i) { return; }
+              }
+              mensaje.style.display = "block";
+            }
+        </script>
+    </div>
+     <br/>
+    <hr/>
+    </section>
+        
+    <section class="page-section" id="contact">
+        <div class="container">
+            <h1 class="titulo-rompecabezas">Juego de pares</h1>
+            <br />
+            <div class="contenedor">
+                <p class="texto-blanco-negrita">Haz clic en las cartas para encontrar los pares.</p>
+            </div>
+            <div id="game-board" class="game-board"></div>
+        </div>
+    </section>
+    
+    <script>
+        // CÓDIGO DE BOOTSTRAP/NAVBAR (Puede ir aquí si lo necesitas para este archivo)
+        window.addEventListener('DOMContentLoaded', event => {
+            // ... Código de Navbar shrink y ScrollSpy ...
+        });
+        
+        // CÓDIGO DEL MEMORAMA
+        const cardImages = 
+        [
+            'assets/collage/1.jpeg', 'assets/collage/1.jpeg',
+            'assets/collage/2.jpeg', 'assets/collage/2.jpeg',
+            'assets/collage/3.jpeg', 'assets/collage/3.jpeg',
+            'assets/collage/4.jpeg', 'assets/collage/4.jpeg',
+            'assets/collage/5.jpeg', 'assets/collage/5.jpeg',
+            'assets/collage/6.jpeg', 'assets/collage/6.jpeg',
+            'assets/collage/7.jpeg', 'assets/collage/7.jpeg',
+            'assets/collage/8.jpeg', 'assets/collage/8.jpeg'
+        ];
+        
+        let flippedCards = [];
+        let matchedCards = 0;
+        const totalPairs = cardImages.length / 2;
+        const gameBoard = document.getElementById('game-board');
+        
+        function shuffle(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+        
+        function createGameBoard() {
+            shuffle(cardImages);
+            cardImages.forEach((image, index) => {
+                const card = document.createElement('div');
+                card.classList.add('card');
+                card.dataset.index = index;
+        
+                const cardBack = document.createElement('div');
+                cardBack.classList.add('card-back');
+        
+                const cardFront = document.createElement('img');
+                cardFront.src = image;
+        
+                card.appendChild(cardBack);
+                card.appendChild(cardFront);
+                gameBoard.appendChild(card);
+        
+                card.addEventListener('click', flipCard);
+            });
+        }
+        
+        function flipCard() {
+            if (flippedCards.length === 2 || this.classList.contains('flipped')) {
+                return;
+            }
+            this.classList.add('flipped');
+            flippedCards.push(this);
+        
+            if (flippedCards.length === 2) {
+                setTimeout(() => {
+                    checkMatch();
+                }, 1000);
+            }
+        }
+        
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+        
+            if (card1.querySelector('img').src === card2.querySelector('img').src) {
+                matchedCards++;
+                flippedCards = [];
+        
+                if (matchedCards === totalPairs) {
+                    alert('¡Felicidades! Has emparejado todas las cartas.');
+                }
+            } else {
+                card1.classList.remove('flipped');
+                card2.classList.remove('flipped');
+                flippedCards = [];
+            }
+        }
+        
+        // INICIAMOS EL JUEGO AL FINAL DEL BLOQUE DE CÓDIGO:
+        // ¡Esto asegura que el div 'game-board' ya está en la página!
+        createGameBoard();
+        
+    </script>
+    </body>
+    <!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Guardianes del Bosque</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    color: white;
+    background: linear-gradient(to top, #ddc0ac,#ddc0ac);
+    overflow-x: hidden;
+}
+
+h1 {
+    margin-top: 20px;
+}
+
+.game-container {
+    margin-top: 20px;
+}
+
+button {
+    padding: 12px 18px;
+    margin: 8px;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    background-color: #992121;
+    color: white;
+}
+
+button:hover {
+    transform: scale(1.05);
+    background-color: #2ecc71;
+}
+
+.score, .timer {
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+#message {
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+#fireAnimation {
+    font-size: 60px;
+    display: none;
+    animation: shake 0.5s infinite;
+}
+
+@keyframes shake {
+    0% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+    100% { transform: rotate(-5deg); }
+}
+
+#medal {
+    display: none;
+    font-size: 60px;
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<h1 class="titulo-rompecabezas">Guardianes del Bosque</h1>
+<p class="texto-blanco-negrita">
+  ¡Elige las acciones que ayudan a prevenir incendios forestales!
+</p>
+<div class="timer">
+⏱️ Tiempo: <span id="time">30</span> segundos
+</div>
+
+<div class="game-container">
+    <button onclick="checkAnswer(true)">💧 Apagar bien una fogata</button>
+    <button onclick="checkAnswer(false)">🔥 Dejar fuego encendido</button>
+    <button onclick="checkAnswer(true)">🚨 Avisar si veo humo</button>
+    <button onclick="checkAnswer(false)">🚬 Tirar colilla en el bosque</button>
+    <button onclick="checkAnswer(true)">🧹 Limpiar hojas secas</button>
+</div>
+
+<div class="score">
+⭐ Puntos: <span id="points">0</span>
+</div>
+
+<p id="message"></p>
+
+<div id="fireAnimation">🔥🔥🔥</div>
+<div id="medal">🏆 ¡Héroe del Bosque! 🏆</div>
+
+<!-- Sonido de aplauso -->
+<audio id="applause">
+<source src="https://www.soundjay.com/human/applause-8.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let points = 0;
+let timeLeft = 30;
+let timer = setInterval(updateTimer, 1000);
+
+function updateTimer() {
+    timeLeft--;
+    document.getElementById("time").textContent = timeLeft;
+
+    if (timeLeft <= 0) {
+        clearInterval(timer);
+        alert("⏰ ¡Tiempo terminado! Tu puntuación final es: " + points);
+    }
+}
+
+function checkAnswer(isCorrect) {
+    const message = document.getElementById("message");
+    const score = document.getElementById("points");
+    const fire = document.getElementById("fireAnimation");
+    const medal = document.getElementById("medal");
+    const applause = document.getElementById("applause");
+
+    if (isCorrect) {
+        points++;
+        score.textContent = points;
+        message.textContent = "🌟 ¡Muy bien! Estás protegiendo el bosque.";
+        applause.play();
+        fire.style.display = "none";
+    } else {
+        message.textContent = "⚠️ ¡Cuidado! Esa acción puede causar un incendio.";
+        fire.style.display = "block";
+        setTimeout(() => fire.style.display = "none", 1000);
+    }
+
+    if (points >= 5) {
+        medal.style.display = "block";
+    }
+}
+</script>
+
+ <!-- OTRO JUEGO -->
+<section class="page-section bg-light" id="central-avisos">
+    <div class="container">
+        <div class="container text-center">
+    <div style="display: flex; justify-content: center; align-items: center; flex-direction: column;">
+        <h2 class="titulo-rompecabezas" style="margin-bottom: 20px;" >Central de Avisos Rural</h2>
+        <p class="texto-blanco-negrita" style="color: #2c3e50 !important;">¡Cada partida es diferente! Pon a prueba tus reflejos de guardián.</p>
+    </div>
+        </div>
+
+        <div id="central-game-wrapper" style="
+            background-color: #5d4037; 
+            padding: 20px; 
+            border-radius: 15px; 
+            max-width: 600px; 
+            margin: 0 auto; 
+            border: 8px solid #3e2723;
+            color: white;">
+            <div id="mesa-rural" style="background-color: #f5f5dc; padding: 20px; border-radius: 10px; color: #3e2723;">
+                <div id="rural-inicio">
+                    <p>Las emergencias nunca son iguales. ¿Sabrás a quién avisar esta vez?</p>
+                    <button class="btn btn-primary" onclick="iniciarCentral()">EMPEZAR DESAFÍO</button>
+                </div>
+
+                <div id="rural-juego" style="display: none;">
+                    <div id="contador-progreso" style="font-size: 0.8rem; text-align: right; color: #8d6e63;"></div>
+                    <div id="tarjeta-texto" style="
+                        background: white; 
+                        padding: 15px; 
+                        border: 2px dashed #8d6e63; 
+                        border-radius: 8px; 
+                        font-weight: bold; 
+                        margin-bottom: 20px;
+                        min-height: 90px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        text-align: center;">
+                    </div>
+                    
+                    <div class="row g-2">
+                        <div class="col-4">
+                            <button class="btn hide-on-end" style="background-color: #ffcc00; color: black; font-size: 0.7rem; font-weight: bold; width: 100%;" onclick="verificarAviso(3)">☎️<br>911/112</button>
+                        </div>
+                        <div class="col-4">
+                            <button class="btn btn-primary hide-on-end" style="font-size: 0.7rem; font-weight: bold; width: 100%;" onclick="verificarAviso(2)">🚓<br>POLICÍA</button>
+                        </div>
+                        <div class="col-4">
+                            <button class="btn btn-danger hide-on-end" style="font-size: 0.7rem; font-weight: bold; width: 100%;" onclick="verificarAviso(1)">🚒<br>BRIGADA</button>
+                        </div>
+                    </div>
+                    <div id="rural-feedback" style="margin-top: 15px; font-style: italic; min-height: 40px; font-size: 0.9rem;"></div>
+                </div>
+
+                <div id="rural-final" style="display: none;">
+                    <h3 id="titulo-final"></h3>
+                    <p id="rural-resultado"></p>
+                    <button class="btn btn-success" onclick="resetCentral()">JUGAR OTRA VEZ (Nuevas preguntas)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // SE PUEDEN AGREGAR M'AS PREGUNTAS
+    const bancoDePreguntas = [
+        { t: "Ves una columna de humo subiendo por detrás del cerro lejano.", r: 3, m: "¡Correcto! El 911 centraliza el primer aviso forestal." },
+        { t: "El fuego está cruzando el camino y los tractores no pueden pasar.", r: 2, m: "¡Bien! La Policía corta accesos para evitar que la gente quede atrapada." },
+        { t: "Hay matorrales ardiendo y necesitamos expertos con batefuegos en el monte.", r: 1, m: "¡Exacto! Los Bomberos Forestales son los que entran al terreno." },
+        { t: "Un rayo cayó en un árbol seco cerca de un granero con animales.", r: 3, m: "¡Muy bien! Emergencias enviará la ayuda más cercana rápido." },
+        { t: "Necesitas que alguien avise a las fincas vecinas para que evacúen por la carretera.", r: 2, m: "¡Correcto! La policía rural coordina las evacuaciones seguras." },
+        { t: "El incendio es pequeño pero hay mucho viento y se dirige a un pinar.", r: 1, m: "¡Bien! La Brigada Forestal debe actuar antes de que se propague." },
+        { t: "Encuentras una fogata mal apagada que empieza a soltar chispas.", r: 3, m: "¡Eso es! Llamar rápido evita que un descuido sea una catástrofe." },
+        { t: "Hay cables eléctricos caídos echando chispas en un pastizal seco.", r: 2, m: "¡Bien pensado! La policía debe acordonar la zona por peligro de electrocución." }
+    ];
+
+    let preguntasPartida = [];
+    let avisoIdx = 0;
+    let avisoScore = 0;
+
+    function iniciarCentral() {
+        // 1. Mezclar el banco de preguntas al azar
+        const mezcladas = [...bancoDePreguntas].sort(() => Math.random() - 0.5);
+        // 2. Elegir solo 4 para esta partida (así siempre cambian)
+        preguntasPartida = mezcladas.slice(0, 4);
+        
+        avisoIdx = 0;
+        avisoScore = 0;
+        
+        document.getElementById('rural-inicio').style.display = 'none';
+        document.getElementById('rural-final').style.display = 'none';
+        document.getElementById('rural-juego').style.display = 'block';
+        actualizarSituacion();
+    }
+
+    function actualizarSituacion() {
+        if (avisoIdx < preguntasPartida.length) {
+            document.getElementById('contador-progreso').innerText = `Pregunta ${avisoIdx + 1} de ${preguntasPartida.length}`;
+            document.getElementById('tarjeta-texto').innerText = preguntasPartida[avisoIdx].t;
+            document.getElementById('rural-feedback').innerText = "";
+        } else {
+            finalizarPartida();
+        }
+    }
+
+    function verificarAviso(opcion) {
+        const correcta = preguntasPartida[avisoIdx].r;
+        const feed = document.getElementById('rural-feedback');
+        
+        if (opcion === correcta) {
+            avisoScore++;
+            feed.style.color = "#27ae60";
+            feed.innerText = preguntasPartida[avisoIdx].m;
+            // Esperar un poco para que lean el mensaje antes de cambiar
+            setTimeout(() => { avisoIdx++; actualizarSituacion(); }, 2200);
+        } else {
+            feed.style.color = "#c0392b";
+            feed.innerText = "¡Cuidado! En esa situación es más seguro contactar a otra autoridad.";
+        }
+    }
+
+    function finalizarPartida() {
+        document.getElementById('rural-juego').style.display = 'none';
+        document.getElementById('rural-final').style.display = 'block';
+        
+        const titulo = document.getElementById('titulo-final');
+        if(avisoScore === 4) titulo.innerText = "¡Héroe Forestal Perfecto! ";
+        else titulo.innerText = "¡Buen intento, Guardián!";
+        
+        document.getElementById('rural-resultado').innerText = `Has acertado ${avisoScore} de 4 situaciones.`;
+    }
+    function resetCentral() {
+        iniciarCentral();
+    }
+</script>
+
+</body>
+</html>
+</html>
+
